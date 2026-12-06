@@ -53,6 +53,18 @@ class QuestRepository(driver: SqlDriver) {
         )
     }
 
+    fun updateQuest(
+        id: String,
+        title: String,
+        description: String?
+    ) {
+        queries.updateTask(
+            title = title,
+            description = description,
+            id = id
+        )
+    }
+
     fun deleteQuest(id: String) {
         queries.deleteTask(id)
     }

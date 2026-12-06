@@ -25,12 +25,13 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun AddQuestCard(
+    initialName: String = "",
+    initialDescription: String = "",
     onDone: (name: String, description: String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
-    // 1. Declare state for inputs
-    var name by remember { mutableStateOf("") }
-    var description by remember { mutableStateOf("") }
+    var name by remember { mutableStateOf(initialName) }
+    var description by remember { mutableStateOf(initialDescription) }
 
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) {
@@ -43,15 +44,13 @@ fun AddQuestCard(
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // 2. Centered Heading
         Text(
-            text = "Add Quest",
+            text = if (initialName.isBlank()) "Add Quest" else "Edit Quest",
             style = MaterialTheme.typography.headlineMedium
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // 3. Name Input Field
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
@@ -64,7 +63,6 @@ fun AddQuestCard(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 4. Optional Description Input Field
         OutlinedTextField(
             value = description,
             onValueChange = { description = it },
@@ -73,22 +71,20 @@ fun AddQuestCard(
             modifier = Modifier.fillMaxWidth()
         )
 
-        // 5. Flexible Spacer to push the Done button to the bottom
         Spacer(modifier = Modifier.weight(1f))
 
-        // 6. Done Button
         Button(
             onClick = { onDone(name, description) },
-            enabled = name.isNotBlank(), // Optional: only enable if name is entered
+            enabled = name.isNotBlank(),
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Done")
         }
     }
 }
+
 @Preview
 @Composable
 fun AddQuestCardPreview() {
     AddQuestCard()
 }
-
