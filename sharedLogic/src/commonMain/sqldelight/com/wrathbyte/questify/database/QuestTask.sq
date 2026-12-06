@@ -21,11 +21,17 @@ VALUES (?, ?, ?, ?, ?);
 selectAllTasks:
 SELECT *
 FROM QuestTask
-ORDER BY rowid ASC;
+ORDER BY isCompleted ASC, rowid ASC;
 
 updateTaskCompletion:
 UPDATE QuestTask
 SET isCompleted = ?
+WHERE id = ?;
+
+updateTask:
+UPDATE QuestTask
+SET title = ?,
+    description = ?
 WHERE id = ?;
 
 deleteTask:

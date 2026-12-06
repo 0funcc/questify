@@ -1,5 +1,6 @@
 package com.wrathbyte.questify.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,6 +32,7 @@ import com.wrathbyte.questify.Quest
 fun QuestCard(
     quest: Quest,
     modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
     onToggleComplete: (Boolean) -> Unit = {}
 ) {
     var isCompleted by remember {
@@ -38,7 +40,9 @@ fun QuestCard(
     }
 
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
